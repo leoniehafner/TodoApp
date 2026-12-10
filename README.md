@@ -184,3 +184,48 @@ nur aktive Branches übrig bleiben.
 `git branch -d` löscht einen Branch nur, wenn er bereits vollständig gemergt wurde.
 Ungemergte Arbeit kann man damit also nicht versehentlich verlieren. Dafür bräuchte
 man `-D`.
+
+## Szenario 6: Einen Merge-Konflikt lösen
+
+### Wann entsteht ein Merge-Konflikt?
+
+Ein Merge-Konflikt entsteht, wenn zwei Branches seit ihrem gemeinsamen Vorfahren
+**dieselbe Stelle in derselben Datei unterschiedlich geändert** haben. Git kann dann
+nicht automatisch entscheiden, welche Version richtig ist. Typische Fälle:
+- dieselbe Zeile wurde auf beiden Branches verschieden geändert (in der Übung: die
+  Überschrift in `README.md` auf `main` und auf `feature-layout`),
+- eine Datei wurde auf einem Branch geändert und auf dem anderen gelöscht.
+
+Änderungen an **verschiedenen** Stellen oder in verschiedenen Dateien führt Git dagegen
+automatisch zusammen.
+
+### Wie kennzeichnet Git widersprüchliche Änderungen?
+
+Git bricht den Merge ab und meldet `CONFLICT (content): Merge conflict in README.md`.
+Mit `git status` erscheint die Datei unter **„Unmerged paths“** als `both modified`.
+In der Datei selbst markiert Git die betroffene Stelle mit **Konfliktmarkern**:
+
+    <<<<<<< HEAD
+    # TodoApp – Aufgabenverwaltung
+    =======
+    # TodoApp – Meine To-do-Liste
+    >>>>>>> feature-layout
+
+- zwischen `<<<<<<< HEAD` und `=======`: die Version des aktuellen Branches (`main`)
+- zwischen `=======` und `>>>>>>> feature-layout`: die Version des Branches, der
+  hineingemergt wird
+
+Mit `git diff` sieht man die widersprüchlichen Stellen ebenfalls.
+
+### Wie kann ein Merge-Konflikt aufgelöst werden?
+
+1. Mit `git status` herausfinden, welche Dateien betroffen sind.
+2. Die Datei öffnen und an jeder markierten Stelle entscheiden: eine Version behalten,
+   die andere behalten oder beide sinnvoll kombinieren.
+3. **Alle Konfliktmarker** (`<<<<<<<`, `=======`, `>>>>>>>`) entfernen.
+4. Die gelöste Datei mit `git add <datei>` als „gelöst“ markieren.
+5. Den Merge mit `git commit` abschließen. Dabei entsteht ein Merge-Commit.
+
+Alternativ kann man den Merge mit `git merge --abort` abbrechen und zum Stand vor dem
+Merge zurückkehren. Viele Editoren (z. B. VS Code, IntelliJ) bieten außerdem
+Schaltflächen wie „Accept Current / Incoming / Both“, um Konflikte zu lösen.
