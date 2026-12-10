@@ -1,4 +1,4 @@
-# TodoApp - Meine Aufgabenverwaltung
+# TodoApp - Meine Aufgabenverwaltung (Version 1.0)
 
 Eine einfache Aufgabenverwaltung als Uebungsprojekt fuer Git.
 
