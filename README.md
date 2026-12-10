@@ -307,3 +307,16 @@ Wenn beim Zurückholen ein Konflikt auftritt, wird der Stash auch bei `pop` **ni
 gelöscht, damit nichts verloren geht. Er muss dann nach dem Lösen manuell mit
 `git stash drop` entfernt werden.
 
+## Szenario 9: Mit einem Remote-Repository arbeiten
+
+### Was ist der Unterschied zwischen einem lokalen und einem Remote-Repository?
+
+- Das **lokale Repository** liegt auf dem eigenen Rechner (im `.git`-Ordner des
+  Projekts). Hier arbeitet, committet, branched und merged man, auch ganz ohne
+  Internetverbindung. Es enthält die vollständige Versionsgeschichte.
+- Das **Remote-Repository** liegt auf einem Server (hier GitHub:
+  `https://github.com/leoniehafner/TodoApp`). Es dient als **gemeinsamer zentraler
+  Stand**, über den man Änderungen mit anderen austauscht. Außerdem ist es ein Backup.
+
+Die beiden synchronisieren sich **nicht automatisch**. Man muss Änderungen bewusst
+hochladen (`git push`)
