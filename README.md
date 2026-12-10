@@ -320,3 +320,45 @@ gelöscht, damit nichts verloren geht. Er muss dann nach dem Lösen manuell mit
 
 Die beiden synchronisieren sich **nicht automatisch**. Man muss Änderungen bewusst
 hochladen (`git push`)
+
+
+## Szenario 10: Zusammenarbeit im Team (Pull- bzw. Merge-Requests)
+
+### Wie können mehrere Entwickler gleichzeitig an einem Projekt arbeiten?
+
+- Es gibt ein **gemeinsames Remote-Repository** (z. B. auf GitHub), und jede Person
+  hat mit `git clone` eine **eigene vollständige lokale Kopie** davon.
+- Jede Person entwickelt ihre Funktion auf einem **eigenen Feature-Branch**
+  (z. B. `feature-a`, `feature-b`). So beeinflussen sich die Änderungen während der
+  Entwicklung nicht gegenseitig.
+- Man **committet lokal** und überträgt die Branches mit `git push` auf das Remote.
+- Fertige Features werden über **Pull Requests** geprüft und in `main` integriert.
+- Mit `git fetch` / `git pull` holt man regelmäßig den aktuellen Stand der anderen.
+  Eventuelle Merge-Konflikte löst man dabei lokal (siehe Szenario 6).
+
+Git ist **verteilt**. Jede Person kann unabhängig und auch offline arbeiten, und
+zusammengeführt wird erst beim Mergen.
+
+### Welche Aufgabe haben Pull Requests bzw. Merge Requests?
+
+Ein Pull Request (GitHub) bzw. Merge Request (GitLab) ist eine **Anfrage, einen Branch in
+einen anderen (meist `main`) zu integrieren**. Er dient dazu:
+- **Code-Review:** Andere Teammitglieder sehen sich die Änderungen (Diff) an,
+  kommentieren sie und können Verbesserungen verlangen, bevor gemergt wird.
+- **Qualitätssicherung:** Oft laufen automatische Tests oder Prüfungen (CI), bevor ein
+  Merge erlaubt ist.
+- **Diskussion und Dokumentation:** Beschreibung, Kommentare und Entscheidungen zu
+  einer Änderung sind an einer Stelle nachvollziehbar gespeichert.
+- **Kontrollierte Integration:** Konflikte werden angezeigt, und erst nach Freigabe wird
+  über die Weboberfläche gemergt.
+
+### Warum sollte der Hauptbranch möglichst stabil bleiben?
+
+- `main` ist die **gemeinsame Basis**: Alle erstellen neue Branches davon und holen sich
+  von dort den aktuellen Stand. Ist `main` fehlerhaft, sind alle betroffen.
+- `main` entspricht meist der **auslieferbaren bzw. produktiven Version**. Sie muss
+  jederzeit funktionieren und bereit für ein Release sein.
+- Fehler lassen sich leichter finden, wenn in `main` nur **geprüfter, getesteter Code**
+  landet.
+- Unfertige oder experimentelle Arbeit gehört deshalb in Feature-Branches und kommt
+  erst nach Review per Pull Request in `main`.
