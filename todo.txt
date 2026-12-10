@@ -1,3 +1,3 @@
-Einkaufen gehen
-Sport machen
-Uebung abgeben
+Einkaufen gehen -> Prio hoch
+Sport machen -> Prio niedrig
+Uebung abgeben -> Prio mittel
