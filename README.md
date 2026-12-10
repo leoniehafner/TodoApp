@@ -68,3 +68,36 @@ danach nichts mehr. Ab diesem Zeitpunkt hat sie nur noch `git diff --staged` gez
   das man aus dem Code allein oft nicht erkennt.
 
 Beispiel: `"Zwei neue Aufgaben zu todo.txt hinzugefügt"` statt `"update"` oder `"fix"`.
+
+## Szenario 3: Einen Fehler rückgängig machen
+
+### Was ist der Unterschied zwischen `git restore` und `git restore --staged`?
+
+- **`git restore <datei>`** setzt die Datei im **Working Directory** auf den Stand der
+  Staging Area zurück. Wenn nichts vorgemerkt ist, entspricht das dem Stand des letzten
+  Commits. Die nicht vorgemerkten Änderungen an der Datei werden **verworfen**.
+  In der Übung wurden so die gelöschten Zeilen in `todo.txt` wiederhergestellt.
+- **`git restore --staged <datei>`** nimmt die Datei nur **aus der Staging Area**
+  heraus (unstage). Die Staging Area wird wieder auf den Stand des letzten Commits
+  gesetzt. Die Änderungen im Working Directory **bleiben erhalten**. Sie sind danach
+  nur nicht mehr für den nächsten Commit vorgemerkt.
+  Das ist also das Gegenstück zu `git add`.
+
+Kurz gesagt: `git restore` wirkt auf das Working Directory, `git restore --staged`
+wirkt auf die Staging Area.
+
+### Welche Änderungen gehen beim Wiederherstellen einer Datei verloren?
+
+Bei `git restore <datei>` gehen **alle Änderungen im Working Directory verloren, die
+noch nicht vorgemerkt (gestaged) oder committet wurden**. Sie werden ohne Nachfrage
+überschrieben und lassen sich mit Git nicht wiederherstellen, weil Git sie nie
+gespeichert hat.
+
+Nicht betroffen sind:
+- Änderungen, die bereits in der **Staging Area** liegen (die Datei wird auf genau diesen
+  Stand zurückgesetzt),
+- alle **committeten** Stände, die im Repository bleiben,
+- andere Dateien, die nicht angegeben wurden.
+
+Bei `git restore --staged` geht **nichts** verloren, weil nur die Vormerkung aufgehoben
+wird.
