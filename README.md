@@ -140,3 +140,47 @@ committen oder die Änderungen mit `git stash` zwischenspeichern.
   Branch, ohne dass `main` betroffen ist.
 - **Übersichtliche Historie und Review:** Die Commits eines Features sind
   zusammengefasst und lassen sich vor dem Merge gezielt prüfen (z. B. per Pull Request).
+
+## Szenario 5: Das neue Feature integrieren (Merge)
+
+### Was passiert bei einem Merge?
+
+Bei `git merge <branch>` werden die Änderungen eines anderen Branches in den aktuellen
+Branch übernommen (hier: `feature-priorities` in `main`). Git sucht dazu den
+**gemeinsamen Vorfahren** (Merge-Base) beider Branches und vergleicht, was seitdem auf
+beiden Seiten geändert wurde:
+- Wurde nur auf einer Seite etwas geändert, übernimmt Git das automatisch.
+- Wurden auf beiden Seiten **verschiedene** Stellen geändert, kombiniert Git die
+  Änderungen und erstellt einen **Merge-Commit** mit zwei Eltern-Commits
+  (Three-Way-Merge).
+- Wurde auf beiden Seiten **dieselbe** Stelle unterschiedlich geändert, entsteht ein
+  **Merge-Konflikt**, den man manuell lösen muss (siehe Szenario 6).
+
+Der Branch, der hineingemergt wird, bleibt dabei unverändert.
+
+### Was versteht man unter einem Fast-Forward-Merge?
+
+Ein Fast-Forward-Merge ist möglich, wenn der Zielbranch (`main`) seit dem Abzweigen des
+Feature-Branches **keine eigenen neuen Commits** bekommen hat. Die Historie ist dann
+linear, und Git muss nichts zusammenführen. Es schiebt einfach den Zeiger von `main`
+nach vorne auf den letzten Commit des Feature-Branches. Dabei entsteht **kein
+Merge-Commit**.
+
+    vorher:  A ── B          (main)
+                   └── C ── D  (feature-priorities)
+    nachher: A ── B ── C ── D  (main, feature-priorities)
+
+Bei `git pull` zeigt Git das mit der Meldung `Fast-forward` an. Wenn beide Branches
+eigene Commits haben, ist kein Fast-Forward möglich, und es entsteht ein Merge-Commit.
+
+### Warum kann ein Branch nach einem erfolgreichen Merge gelöscht werden?
+
+Ein Branch ist nur ein **Zeiger auf einen Commit**, keine Kopie der Dateien. Nach dem
+Merge sind alle Commits des Feature-Branches in der Historie von `main` enthalten.
+Wenn man den Branch löscht, entfernt man nur den Namen bzw. Zeiger. **Die Commits und
+Änderungen gehen nicht verloren.** Das Löschen hält das Repository übersichtlich, weil
+nur aktive Branches übrig bleiben.
+
+`git branch -d` löscht einen Branch nur, wenn er bereits vollständig gemergt wurde.
+Ungemergte Arbeit kann man damit also nicht versehentlich verlieren. Dafür bräuchte
+man `-D`.
