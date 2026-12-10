@@ -1,3 +1,4 @@
 Einkaufen gehen -> Prio hoch
 Sport machen -> Prio niedrig
 Uebung abgeben -> Prio mittel
+Kuchen backen -> Prio mittel
