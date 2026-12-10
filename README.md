@@ -229,3 +229,36 @@ Mit `git diff` sieht man die widersprüchlichen Stellen ebenfalls.
 Alternativ kann man den Merge mit `git merge --abort` abbrechen und zum Stand vor dem
 Merge zurückkehren. Viele Editoren (z. B. VS Code, IntelliJ) bieten außerdem
 Schaltflächen wie „Accept Current / Incoming / Both“, um Konflikte zu lösen.
+
+## Szenario 7: Einen Fehler in der Versionsgeschichte korrigieren
+
+### Wie funktioniert `git revert`?
+
+`git revert <commit-id>` macht die Änderungen eines bestimmten Commits rückgängig.
+Git berechnet dazu die **Gegenänderung** (Inverse) des angegebenen Commits: Zeilen,
+die dort hinzugefügt wurden, werden entfernt, und entfernte Zeilen werden wieder
+eingefügt. Diese Gegenänderung wird als **neuer Commit** gespeichert. Standardmäßig
+öffnet sich ein Editor für die Nachricht, z. B. `Revert "Szenario 7: Fehler eingefügt"`.
+
+In der Übung: Ein Fehler in `todo.txt` wurde committet. Mit `git log` wurde die
+Commit-ID gesucht, mit `git show <id>` der Commit angesehen, und mit
+`git revert <id>` wurde er rückgängig gemacht. `todo.txt` ist danach wieder korrekt.
+
+### Warum wird beim Revert ein neuer Commit erzeugt?
+
+- Die **bestehende Versionsgeschichte bleibt unverändert**. Kein Commit wird gelöscht
+  oder umgeschrieben. Man sieht nachvollziehbar, dass ein Fehler gemacht und wieder
+  korrigiert wurde.
+- Das ist **sicher für die Teamarbeit**: Wurde der fehlerhafte Commit schon gepusht,
+  haben andere ihn vielleicht schon. Würde man die Historie nachträglich ändern,
+  würden die Stände auseinanderlaufen. Ein neuer Commit kann dagegen ganz normal
+  gepusht und von allen gepullt werden.
+- Der Revert selbst ist wieder ein normaler Commit und kann bei Bedarf ebenfalls
+  rückgängig gemacht werden.
+
+### Was ist der Unterschied zwischen `git revert` und `git reset`?
+
+| | `git revert` | `git reset` |
+|---|---|---|
+| Vorgehen | erstellt einen **neuen Commit**, der die Änderungen aufhebt | setzt den Branch-Zeiger auf einen **früheren Commit zurück** |
+| Historie | bleibt erhalten, wird nur ergänzt | wird umgeschrieben, spätere Commits
