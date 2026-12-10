@@ -262,3 +262,48 @@ Commit-ID gesucht, mit `git show <id>` der Commit angesehen, und mit
 |---|---|---|
 | Vorgehen | erstellt einen **neuen Commit**, der die Änderungen aufhebt | setzt den Branch-Zeiger auf einen **früheren Commit zurück** |
 | Historie | bleibt erhalten, wird nur ergänzt | wird umgeschrieben, spätere Commits
+
+## Szenario 8: Änderungen vorübergehend sichern (Stashing)
+
+### Wozu dient `git stash`?
+
+`git stash` speichert alle **noch nicht committeten Änderungen** (im Working Directory
+und in der Staging Area) vorübergehend in einem eigenen Zwischenspeicher, dem
+Stash-Stack. Danach ist das Arbeitsverzeichnis wieder **sauber**, also auf dem Stand des
+letzten Commits. So kann man den Branch wechseln oder anderes erledigen, ohne einen
+unfertigen Commit erstellen zu müssen. Später holt man die Änderungen wieder zurück.
+
+- `git stash list` zeigt alle gespeicherten Stashes (`stash@{0}`, `stash@{1}`, …).
+- Standardmäßig werden nur Dateien gesichert, die Git bereits verfolgt. Neue,
+  ungetrackte Dateien sichert man mit `git stash -u`.
+
+In der Übung: Nach der Änderung an `todo.txt` und `git stash` zeigte `git status`
+„nothing to commit, working tree clean“. Nach dem Branch-Wechsel hin und zurück
+wurden die Änderungen mit `git stash pop` wiederhergestellt.
+
+### Wann ist Stashing sinnvoll?
+
+- Man muss **dringend auf einen anderen Branch wechseln** (z. B. für einen Bugfix auf
+  `main`), aber die aktuelle Arbeit ist noch nicht fertig für einen Commit.
+- Git **verweigert den Branch-Wechsel oder `git pull`**, weil lokale Änderungen mit dem
+  Ziel kollidieren würden.
+- Man hat versehentlich **auf dem falschen Branch** gearbeitet. Man stasht, wechselt
+  den Branch und holt die Änderungen dort wieder zurück.
+- Man will kurz den **sauberen Stand testen** und danach mit den eigenen Änderungen
+  weitermachen.
+
+Für längere Unterbrechungen ist ein (Zwischen-)Commit auf einem eigenen Branch
+besser, weil Stashes leicht vergessen werden und nicht gepusht werden.
+
+### Was ist der Unterschied zwischen `git stash apply` und `git stash pop`?
+
+Beide holen die gesicherten Änderungen zurück ins Working Directory:
+- **`git stash apply`** wendet den Stash an, **behält ihn aber im Stash-Stack**. Man
+  kann ihn also erneut verwenden, z. B. auf einem anderen Branch.
+- **`git stash pop`** wendet den Stash an und **löscht ihn danach aus dem Stack**
+  (entspricht `apply` + `drop`).
+
+Wenn beim Zurückholen ein Konflikt auftritt, wird der Stash auch bei `pop` **nicht**
+gelöscht, damit nichts verloren geht. Er muss dann nach dem Lösen manuell mit
+`git stash drop` entfernt werden.
+
