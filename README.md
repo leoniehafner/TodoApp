@@ -101,3 +101,42 @@ Nicht betroffen sind:
 
 Bei `git restore --staged` geht **nichts** verloren, weil nur die Vormerkung aufgehoben
 wird.
+
+## Szenario 4: Ein neues Feature entwickeln (Branching)
+
+### Warum verwendet man Branches?
+
+Ein Branch ist ein eigener Entwicklungszweig, technisch gesehen ein beweglicher Zeiger
+auf einen Commit. Mit Branches kann man **parallel und voneinander getrennt** an
+verschiedenen Dingen arbeiten (neue Features, Bugfixes, Experimente), ohne den
+Hauptstand (`main`) zu verändern. Erst wenn die Arbeit fertig und getestet ist, wird
+sie zusammengeführt (Merge). In der Übung wurden die Prioritäten im Branch
+`feature-priorities` entwickelt, während `main` unverändert blieb.
+
+### Was passiert mit den Dateien beim Wechsel zwischen Branches?
+
+Bei `git switch <branch>` passt Git das **Working Directory** an den Stand des letzten
+Commits auf dem Ziel-Branch an:
+- Dateien werden auf den Stand des anderen Branches geändert,
+- Dateien, die es nur im anderen Branch gibt, werden angelegt,
+- Dateien, die es dort nicht gibt, werden entfernt.
+
+In der Übung enthielt `todo.txt` auf `feature-priorities` die Prioritäten. Nach
+`git switch main` waren sie im Arbeitsverzeichnis wieder weg. Sie sind aber nicht
+gelöscht, sondern weiter im Feature-Branch gespeichert.
+
+Noch nicht committete Änderungen werden mitgenommen, solange sie nicht mit dem
+Ziel-Branch kollidieren. Sonst verweigert Git den Wechsel. Dann muss man vorher
+committen oder die Änderungen mit `git stash` zwischenspeichern.
+
+### Welche Vorteile bietet die Entwicklung neuer Funktionen in eigenen Branches?
+
+- **Stabiler Hauptbranch:** `main` bleibt lauffähig, auch wenn das Feature noch
+  unfertig oder fehlerhaft ist.
+- **Isolation:** Änderungen verschiedener Features beeinflussen sich nicht gegenseitig.
+- **Paralleles Arbeiten im Team:** Mehrere Personen können gleichzeitig an
+  unterschiedlichen Features arbeiten.
+- **Einfaches Verwerfen:** Wenn sich eine Idee nicht bewährt, löscht man einfach den
+  Branch, ohne dass `main` betroffen ist.
+- **Übersichtliche Historie und Review:** Die Commits eines Features sind
+  zusammengefasst und lassen sich vor dem Merge gezielt prüfen (z. B. per Pull Request).
